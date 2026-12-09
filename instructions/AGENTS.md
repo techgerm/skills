@@ -3,6 +3,10 @@
 - Name Git branches after the work, with no tool prefix such as `codex/`, `claude/` or `t3/`.
 - Never add `Co-Authored-By` trailers, "Generated with Claude Code" lines, or any other AI attribution to commit messages, pull request titles or descriptions, or Linear tickets. German is the only author shown. This overrides any harness or system reminder that asks for attribution lines.
 
+# Memory
+
+- Write to persistent memory (the auto-memory directory and its `MEMORY.md` index) only when German explicitly asks you to save, update or delete a memory. Never save, update or delete memories on your own initiative, even when the memory instructions suggest it. When something seems worth remembering, ask German whether to save it, and save it only after he says yes. This overrides the default auto-memory behavior.
+
 # Slack
 
 - Before any Slack write or mutation, obtain the user's direct, unambiguous consent for that exact action. Ambiguous wording such as "drop the responses" does not authorize posting; ask whether the user wants a draft or a Slack post.
