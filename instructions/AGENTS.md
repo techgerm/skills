@@ -86,9 +86,13 @@ API_KEY_NAME="$(OP_SERVICE_ACCOUNT_TOKEN="$OP_SOLID_STARTS_SERVICE_ACCOUNT_TOKEN
   op read 'op://VAULT_ID/ITEM_ID/FIELD')" some-command
 ```
 
-Retrieve credentials only when needed for the task. Never include secret
-values in user-facing responses, application logs, repository files, shell
-profiles, `.env` files, or persistent agent memory.
+Retrieve credentials only when needed for the task. Never include a
+credential you retrieved in user-facing responses, application logs,
+repository files, shell profiles, `.env` files, or persistent agent memory.
+
+This covers values you retrieve yourself. Gitignored `.env.local` files that a
+repository's own setup script generates are normal local setup: create and
+keep them as that repository documents.
 
 For unfamiliar CLI options, consult the relevant subcommand's `--help`.
 
