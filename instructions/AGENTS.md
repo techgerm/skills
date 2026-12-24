@@ -17,7 +17,7 @@
 
 # Simulators and emulators
 
-- Each thread uses its own device and runs every testing sequence in the thread on it. A shut-down device (`booted: false` in `device_list`) is free; a booted device belongs to another thread. Claim a free simulator or emulator for the platform and OS version the task needs, and erase it first when the task needs a clean install. Create a new device named after the task (for example `Venus SSP-2472`) only when no free one fits.
+- Each thread uses its own simulator or emulator (`physical: false` in `device_list`) and runs every testing sequence in the thread on it; the rules in this section cover only those devices. A shut-down simulator or emulator (`booted: false`) is free; a booted one belongs to another thread. Claim a free simulator or emulator for the platform and OS version the task needs, and erase it first when the task needs a clean install. Create a new device named after the task (for example `Venus SSP-2472`) only when no free one fits.
 - Keep device automation sessions open throughout the current testing sequence, including navigation, inputs, screenshots, and checks. Once that sequence is complete, release every session owned by the current thread before continuing unrelated work or waiting for builds, reviews, or user input: in T3 Code, run the session-bound `agent-device close`, then `device_close` with the device's `hostId`, `deviceId`, and `shutdown: false`. Reopen a session if a later testing sequence needs the device again.
 - Shut down the thread's device before sending the final response or handoff for the task: run the session-bound `agent-device close`, then `device_close` with `shutdown: true`. Boot it again if a later turn needs more testing.
 - Verify with `device_list` that this thread's `open` list is empty and its device shows `booted: false`. Shutdown is part of completion, including failed tests and blocked work; use `finally` when scripting device operations.
@@ -27,6 +27,7 @@
 
 - I give every session standing, explicit approval to install, launch, test, screenshot and record physical iPhones and Android phones connected to this Mac, using local tools outside T3 Code: Xcode, `xcodebuild`, `xcrun devicectl`, adb, and similar tools. This is my explicit request under T3 Code's device rules. Do not ask me to approve it again.
 - If T3's `device_list` shows the physical device, as it does for Android phones, use T3's device tools. Use local tools when the device is missing from `device_list` (physical iPhones today) or when T3's tools cannot do the step.
+- A connected phone always shows `booted: true` and stays on after testing. Release your T3 sessions on it with `device_close` and `shutdown: false`.
 
 # Browser Use
 
