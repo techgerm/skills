@@ -15,12 +15,13 @@
 
 - Before any Email send action, obtain the user's direct, unambiguous consent for that exact action.
 
-# Simulator and emulator cleanup
+# Simulators and emulators
 
-- Keep device automation sessions open throughout the current testing sequence, including navigation, inputs, screenshots, and checks. Once that sequence is complete, release every session owned by the current thread before continuing unrelated work, sending a final response or handoff, or waiting for builds, reviews, or user input. Reopen a session if a later testing sequence needs the device again.
-- In T3 Code, run the session-bound `agent-device close`, then `device_close` with the device's `hostId`, `deviceId`, and `shutdown: false`. Keep the simulator or emulator booted unless the user requests shutdown.
-- Verify with `device_list` that this thread's `open` list is empty. Cleanup is part of completion, including failed tests and blocked work; use `finally` when scripting device operations.
-- Close only sessions owned by the current thread. If another thread owns a device, use an available device or request its release from the owner; never force-close another thread's session.
+- Each thread uses its own device and runs every testing sequence in the thread on it. A shut-down device (`booted: false` in `device_list`) is free; a booted device belongs to another thread. Claim a free simulator or emulator for the platform and OS version the task needs, and erase it first when the task needs a clean install. Create a new device named after the task (for example `Venus SSP-2472`) only when no free one fits.
+- Keep device automation sessions open throughout the current testing sequence, including navigation, inputs, screenshots, and checks. Once that sequence is complete, release every session owned by the current thread before continuing unrelated work or waiting for builds, reviews, or user input: in T3 Code, run the session-bound `agent-device close`, then `device_close` with the device's `hostId`, `deviceId`, and `shutdown: false`. Reopen a session if a later testing sequence needs the device again.
+- Shut down the thread's device before sending the final response or handoff for the task: run the session-bound `agent-device close`, then `device_close` with `shutdown: true`. Boot it again if a later turn needs more testing.
+- Verify with `device_list` that this thread's `open` list is empty and its device shows `booted: false`. Shutdown is part of completion, including failed tests and blocked work; use `finally` when scripting device operations.
+- Close and shut down only the current thread's sessions and device; devices belonging to other threads stay as they are.
 
 # Browser Use
 
