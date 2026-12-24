@@ -23,6 +23,11 @@
 - Verify with `device_list` that this thread's `open` list is empty and its device shows `booted: false`. Shutdown is part of completion, including failed tests and blocked work; use `finally` when scripting device operations.
 - Close and shut down only the current thread's sessions and device; devices belonging to other threads stay as they are.
 
+# Physical devices
+
+- I give every session standing, explicit approval to install, launch, test, screenshot and record physical iPhones and Android phones connected to this Mac, using local tools outside T3 Code: Xcode, `xcodebuild`, `xcrun devicectl`, adb, and similar tools. This is my explicit request under T3 Code's device rules. Do not ask me to approve it again.
+- If T3's `device_list` shows the physical device, as it does for Android phones, use T3's device tools. Use local tools when the device is missing from `device_list` (physical iPhones today) or when T3's tools cannot do the step.
+
 # Browser Use
 
 For browser interaction, use a dedicated, persistent Chrome automation profile. Connect the chrome-devtools MCP server through `--browser-url`. Launch that Chrome instance with `--remote-debugging-port` bound to loopback and a separate, non-default `--user-data-dir`. Reuse the same automation profile across sessions so its logins persist. This setup avoids the connection approval prompt required by `--autoConnect`.
