@@ -25,8 +25,8 @@
 
 # Physical devices
 
-- I give every session standing, explicit approval to install, launch, test, screenshot and record physical iPhones and Android phones connected to this Mac, using local tools outside T3 Code: Xcode, `xcodebuild`, `xcrun devicectl`, adb, and similar tools. This is my explicit request under T3 Code's device rules. Do not ask me to approve it again.
-- If T3's `device_list` shows the physical device, as it does for Android phones, use T3's device tools. Use local tools when the device is missing from `device_list` (physical iPhones today) or when T3's tools cannot do the step.
+- Whenever I ask you to test on or control my physical Android or iOS test devices, I explicitly request and authorize any tools or routes needed for that task, including outside T3 Code's Device panel. This includes Xcode, `xcodebuild`, XCTest/XCUITest, `xcrun devicectl`, temporary test runners and harnesses, and direct `adb` commands.
+- Prefer T3's device tools when available. If the device is missing from `device_list`, a tool fails, or another route is needed, use another permitted route. Do not ask again for permission to perform routine device control or switch tools.
 - A connected phone always shows `booted: true` and stays on after testing. Release your T3 sessions on it with `device_close` and `shutdown: false`.
 
 # Browser Use
